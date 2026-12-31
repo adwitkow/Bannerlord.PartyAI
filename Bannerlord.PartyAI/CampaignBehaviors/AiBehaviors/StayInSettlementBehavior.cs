@@ -9,13 +9,6 @@ namespace Bannerlord.PartyAI.CampaignBehaviors.AiBehaviors;
 
 public class StayInSettlementBehavior : PartyOrderBehaviorBase
 {
-    private readonly VisitSettlementBehavior _visitSettlementBehavior;
-
-    public StayInSettlementBehavior(VisitSettlementBehavior visitSettlementBehavior)
-    {
-        _visitSettlementBehavior = visitSettlementBehavior;
-    }
-
     protected override PartyAiOrderType OrderType => PartyAiOrderType.StayInSettlement;
 
     public override void RegisterEvents()
@@ -35,12 +28,26 @@ public class StayInSettlementBehavior : PartyOrderBehaviorBase
             return;
         }
 
-        _visitSettlementBehavior.HandleVisitSettlement(
+        if (targetSettlement.IsUnderSiege)
+        {
+            Message.OrderStoppedTargetSieged(party, order);
+            settings.ClearOrder();
+            return;
+        }
+
+        if (!TryNavigateToSettlement(
             party,
             targetSettlement,
-            settings,
-            order,
-            thinkParams);
+            AiBehavior.GoToSettlement,
+            thinkParams,
+            Constants.BehaviorScore * 2))
+        {
+            Message.OrderStoppedTargetUnreachable(party, order);
+            settings.ClearOrder();
+            return;
+        }
+
+        party.Ai.SetInitiative(0f, 1f, 2f);
     }
 
     private void OnAiHourlyTick(MobileParty party, PartyThinkParams thinkParams)

@@ -88,7 +88,8 @@ public abstract class PartyOrderBehaviorBase : CampaignBehaviorBase
         MobileParty party,
         Settlement targetSettlement,
         AiBehavior behavior,
-        PartyThinkParams thinkParams)
+        PartyThinkParams thinkParams,
+        float score = Constants.BehaviorScore)
     {
         AiHelper.GetBestNavigationTypeAndAdjustedDistanceOfSettlementForMobileParty(
             party,
@@ -113,7 +114,7 @@ public abstract class PartyOrderBehaviorBase : CampaignBehaviorBase
             isFromPort,
             false);
 
-        AddBehaviorScore(aibehaviorData, Constants.BehaviorScore, thinkParams);
+        AddBehaviorScore(aibehaviorData, score, thinkParams);
 
         return true;
     }

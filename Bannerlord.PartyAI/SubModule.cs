@@ -71,9 +71,8 @@ public class SubModule : MBSubModuleBase
         campaignGameStarter.AddBehavior(new PartyAutoCreationBehavior());
         campaignGameStarter.AddBehavior(new RecruitmentBehavior());
         campaignGameStarter.AddBehavior(new EscortBehavior());
-        var visitSettlementBehavior = new VisitSettlementBehavior();
-        campaignGameStarter.AddBehavior(visitSettlementBehavior);
-        var stayInSettlementBehavior = new StayInSettlementBehavior(visitSettlementBehavior);
+        campaignGameStarter.AddBehavior(new VisitSettlementBehavior());
+        var stayInSettlementBehavior = new StayInSettlementBehavior();
         campaignGameStarter.AddBehavior(stayInSettlementBehavior);
         campaignGameStarter.AddBehavior(new DefendSettlementBehavior(stayInSettlementBehavior));
         campaignGameStarter.AddBehavior(new BesiegeSettlementBehavior());
