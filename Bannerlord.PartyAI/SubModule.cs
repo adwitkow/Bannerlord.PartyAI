@@ -17,7 +17,11 @@ namespace Bannerlord.PartyAI;
 
 public class SubModule : MBSubModuleBase
 {
+#if DEBUG
+    private static readonly string Namespace = $"{typeof(SubModule).Namespace}.Local";
+#else
     private static readonly string Namespace = typeof(SubModule).Namespace;
+#endif
     private static bool Applied = false;
 
     private Harmony _harmony = new(Namespace);

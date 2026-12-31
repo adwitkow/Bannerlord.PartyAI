@@ -87,8 +87,8 @@ internal class RecruitmentBehavior : PartyOrderBehaviorBase
         if (ShouldPickNewRecruitmentTarget(settings, party, targetSettlement, partyComposition))
         {
             var newTarget = Navigation.FindNearestSettlement(
-                s => IsGoodTargetForRecruiting(s, party, settings, partyComposition),
-                party);
+                party,
+                settlement => IsGoodTargetForRecruiting(settlement, party, settings, partyComposition));
 
             settings.Order?.Target = newTarget;
             targetSettlement = newTarget;

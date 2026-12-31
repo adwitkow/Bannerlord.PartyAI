@@ -125,8 +125,9 @@ public class PartyAutoCreationBehavior : CampaignBehaviorBase
             var eligibleLeaders = eligibleLeadersQuery.ToArray();
 
             Hero leader = eligibleLeaders.GetRandomElement();
-            Settlement? settlement = Navigation.FindNearestSettlement(leader.GetMapPoint());
             MobileParty newParty = MobilePartyHelper.CreateNewClanMobileParty(leader, Clan.PlayerClan);
+
+            Settlement? settlement = Navigation.FindNearestSettlement(newParty);
 
             InformationManager.DisplayMessage(
                 new InformationMessage(
